@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101224">
+    <title>Number Guessing Game</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #101224;
+            color: #f7f7ff;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: 24px;
+            background:
+                radial-gradient(ellipse at 15% 15%, rgb(112 73 255 / 22%), transparent 38%),
+                radial-gradient(ellipse at 90% 85%, rgb(31 203 190 / 15%), transparent 36%),
+                #101224;
+        }
+
+        .orb {
+            position: fixed;
+            z-index: -1;
+            width: 220px;
+            aspect-ratio: 1;
+            border: 1px solid rgb(255 255 255 / 8%);
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgb(255 255 255 / 5%), transparent 68%);
+            animation: float 9s ease-in-out infinite;
+        }
+
+        .orb-one {
+            top: 8%;
+            left: 8%;
+        }
+
+        .orb-two {
+            right: 5%;
+            bottom: 6%;
+            width: 300px;
+            animation-delay: -4s;
+        }
+
+        .game-card {
+            width: min(100%, 460px);
+            padding: clamp(28px, 7vw, 48px);
+            border: 1px solid rgb(255 255 255 / 12%);
+            border-radius: 28px;
+            background: rgb(27 29 51 / 84%);
+            box-shadow: 0 28px 90px rgb(0 0 0 / 38%), inset 0 1px rgb(255 255 255 / 8%);
+            text-align: center;
+            backdrop-filter: blur(18px);
+            animation: appear 700ms cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 18px;
+            color: #aaa6ff;
+            font-size: 0.75rem;
+            font-weight: 750;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .sparkle {
+            color: #ffd166;
+            font-size: 1rem;
+            animation: twinkle 1.8s ease-in-out infinite;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(2rem, 8vw, 3rem);
+            letter-spacing: -0.055em;
+            line-height: 1.05;
+        }
+
+        .subtitle {
+            margin: 16px 0 28px;
+            color: #aaaec8;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .range {
+            display: inline-block;
+            padding: 3px 9px;
+            border: 1px solid rgb(153 145 255 / 25%);
+            border-radius: 8px;
+            background: rgb(125 113 255 / 12%);
+            color: #d5d1ff;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+        }
+
+        label {
+            color: #d8daeb;
+            font-size: 0.9rem;
+            font-weight: 650;
+            text-align: left;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            min-height: 58px;
+            padding: 0 18px;
+            border: 1px solid rgb(255 255 255 / 14%);
+            border-radius: 14px;
+            outline: none;
+            background: rgb(13 15 31 / 70%);
+            color: #fff;
+            font: inherit;
+            font-size: 1.1rem;
+            transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        input::placeholder {
+            color: #686d89;
+        }
+
+        input:focus {
+            border-color: #9186ff;
+            background: rgb(13 15 31 / 92%);
+            box-shadow: 0 0 0 4px rgb(137 123 255 / 16%);
+        }
+
+        button {
+            min-height: 56px;
+            border: 0;
+            border-radius: 14px;
+            background: linear-gradient(105deg, #8275ff, #a66bfa);
+            box-shadow: 0 10px 26px rgb(125 105 255 / 26%);
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 750;
+            transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgb(125 105 255 / 36%);
+            filter: brightness(1.08);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #fff;
+            outline-offset: 3px;
+        }
+
+        button:disabled {
+            cursor: default;
+            filter: saturate(0.65);
+        }
+
+        .hint {
+            margin: 14px 0 0;
+            color: #777c99;
+            font-size: 0.8rem;
+        }
+
+        .hint kbd {
+            padding: 2px 6px;
+            border: 1px solid rgb(255 255 255 / 15%);
+            border-radius: 5px;
+            background: rgb(255 255 255 / 5%);
+            color: #c5c8df;
+            font: inherit;
+        }
+
+        .message {
+            min-height: 28px;
+            margin: 24px 0 0;
+            color: #d7d8e9;
+            font-weight: 650;
+            line-height: 1.5;
+        }
+
+        .message.good {
+            color: #7ce8bd;
+        }
+
+        .message.error {
+            color: #ff9aab;
+        }
+
+        .attempts {
+            margin: 8px 0 0;
+            color: #8f94b1;
+            font-size: 0.9rem;
+        }
+
+        .shake {
+            animation: shake 350ms ease;
+        }
+
+        .pop {
+            animation: pop 350ms ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-22px) rotate(8deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.65; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes shake {
+            25% { transform: translateX(-7px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        @keyframes pop {
+            50% { transform: scale(1.035); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+
+    <main class="game-card" id="gameCard">
+        <p class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> A little game of luck</p>
+        <h1>Guess the<br>number</h1>
+        <p class="subtitle">I’m thinking of a number between <span class="range">1 and 100</span>. Can you find it?</p>
+
+        <form id="guessForm">
+            <label for="guessInput">Your guess</label>
+            <input id="guessInput" type="number" min="1" max="100" inputmode="numeric"
+                placeholder="Type a number..." autocomplete="off" required>
+            <button id="guessButton" type="submit">Make a guess <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="hint">Press <kbd>Enter</kbd> to submit</p>
+        <p class="message" id="resultMessage" role="status" aria-live="polite">Ready when you are.</p>
+        <p class="attempts" id="attemptsMessage">Attempts: 0</p>
+    </main>
+
+    <script>
+        const randomNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+
+        const form = document.getElementById('guessForm');
+        const input = document.getElementById('guessInput');
+        const button = document.getElementById('guessButton');
+        const card = document.getElementById('gameCard');
+        const resultMessage = document.getElementById('resultMessage');
+        const attemptsMessage = document.getElementById('attemptsMessage');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const userGuess = Number(input.value);
+
+            if (!Number.isInteger(userGuess) || userGuess < 1 || userGuess > 100) {
+                resultMessage.textContent = 'Enter a whole number between 1 and 100.';
+                resultMessage.className = 'message error';
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+                input.focus();
+                return;
+            }
+
+            attempts++;
+            attemptsMessage.textContent = `Attempts: ${attempts}`;
+            resultMessage.className = 'message';
+
+            if (userGuess < randomNumber) {
+                resultMessage.textContent = 'A little higher — try again!';
+            } else if (userGuess > randomNumber) {
+                resultMessage.textContent = 'A little lower — try again!';
+            } else {
+                resultMessage.textContent = `You got it! The number was ${randomNumber}. Guessed in ${attempts} ${attempts === 1 ? 'try' : 'tries'}!`;
+                resultMessage.className = 'message good';
+                button.textContent = 'You got it! ✓';
+                button.disabled = true;
+                input.disabled = true;
+                card.classList.remove('pop');
+                void card.offsetWidth;
+                card.classList.add('pop');
+                return;
+            }
+
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+            input.select();
+        });
+
+        input.focus();
+    </script>
+</body>
+</html>

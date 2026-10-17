@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>event example</title>
+  </head>
+  <body>
+    <p class="para">This is a new paragraph added to the document.</p>
+    <button id="alertButton" onclick="alertmess()">Click me!</button>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet, expedita
+      earum, vitae repellendus accusantium, nemo nostrum illum debitis ad cumque
+      aperiam quos. Facilis delectus excepturi saepe aspernatur accusamus cum
+      nihil non eligendi illum, veritatis eveniet sit assumenda tempore unde
+      perferendis amet itaque dolorum! Ullam qui, dolor itaque consectetur at
+      quasi et saepe soluta expedita similique, modi molestiae aspernatur dolore
+      earum quam, ipsum inventore! Sequi est, ratione quisquam porro ad ea
+      inventore blanditiis accusamus! Aperiam, aliquid? Possimus veritatis enim
+      saepe quaerat vitae eaque voluptatibus blanditiis nulla officiis quasi
+      eum, numquam et repellendus nam deserunt quis, ex asperiores officia
+      magnam rerum! Eligendi ut numquam quis, fugit inventore dignissimos animi
+      alias tempore, aut hic incidunt nostrum autem dolor vel, dolorem error
+      mollitia sequi sit magni minima suscipit. Nulla corporis sequi, a officia
+      numquam, beatae modi porro ratione eos reprehenderit quos illo molestias?
+      Iste sit assumenda ex qui, illum commodi magni tenetur accusamus
+      accusantium, veritatis ut quas dicta eveniet ad nihil ullam incidunt autem
+      cupiditate reprehenderit soluta mollitia neque et delectus harum! Totam
+      qui neque ad optio praesentium. Tempora delectus laboriosam, numquam alias
+      velit eius nisi inventore. Enim explicabo voluptatem quia accusantium
+      voluptatibus qui repellendus? Illum facere impedit officiis molestias
+      consectetur commodi fugit tempore fugiat quisquam dolorum. Est quo porro
+      nesciunt reiciendis laborum aliquid maxime incidunt sint beatae, velit
+      optio illum repellendus aut provident quasi aperiam nostrum nihil minima
+      temporibus? Voluptatum excepturi maiores sit eaque totam, quod possimus
+      numquam qui cupiditate! Quaerat voluptas in quidem ipsum aliquid sed
+      obcaecati possimus quas labore voluptate. Ducimus dolorum sint hic, odio
+      commodi magnam recusandae veritatis voluptatibus quisquam corrupti
+      doloribus fugit? Suscipit nemo porro a quibusdam tempore numquam aut
+      officia nesciunt beatae, dignissimos explicabo excepturi quaerat
+      consequatur. Reiciendis ex sunt sapiente recusandae cupiditate nobis ullam
+      cumque suscipit, architecto quod perferendis? Quo ab architecto modi
+      pariatur facere perspiciatis voluptatem, quia amet dolor est. Ipsa
+      dignissimos eaque aliquid. Aperiam inventore culpa, eveniet delectus nulla
+      quas velit consequuntur repudiandae rem dolores. Quas tempore nobis odio?
+      Atque expedita molestiae minima porro numquam repellendus? Tenetur
+      repellat animi quo sequi iusto rem ut natus cumque architecto qui, dolorem
+      recusandae quam labore harum voluptate deserunt? Eveniet sapiente itaque
+      asperiores architecto temporibus illo cum quis eos autem, dignissimos
+      fugiat dolorem consequatur maxime ullam et. Libero, eveniet alias? Sint,
+      explicabo? Recusandae repudiandae commodi eligendi repellendus, nulla cum
+      sequi iusto asperiores et sapiente architecto odit aperiam, hic aliquam
+      vel suscipit similique! Vero magnam et saepe rerum praesentium! Sed neque
+      voluptates et enim cupiditate. Alias numquam placeat fugiat voluptate
+      doloremque quas temporibus tempora animi eum, sequi autem dignissimos
+      delectus culpa laudantium maxime aliquid eaque eligendi necessitatibus.
+      Unde blanditiis vitae, tenetur repellendus sequi ad sit molestias totam
+      deserunt consequuntur? Quod officia a eius. Mollitia perspiciatis,
+      blanditiis maiores magnam a voluptatibus necessitatibus sed possimus
+      laboriosam repellat enim! Eaque ratione repudiandae aliquid placeat. Ipsum
+      ratione quod error voluptas, alias cupiditate laborum veniam qui fugit
+      amet facilis sapiente porro facere. Dolorem dignissimos quos animi atque,
+      soluta necessitatibus asperiores quis veritatis, eos doloremque et odio
+      molestias quo deleniti sit possimus ratione alias facere delectus!
+    </p>
+    <script>
+      //Adding an event listener to the paraagraph
+      const paragraph = document.querySelector(".para");
+      paragraph.addEventListener("click", function () {
+        alert("Paragraph clicked!");
+      });
+
+      function alertmess() {
+        alert("hey class welcome to the event example");
+      }
+
+    //   let body = document.querySelector("body");
+      window.addEventListener("load", function () {
+        console.log("Page has loaded succesfully!");
+        alert("Page has loaded succesfully!");
+      });
+
+      //Mouseover event
+      paragraph.addEventListener("mouseover", function () {
+        console.log("Mouse is over the paragraph!");
+      });
+
+      //Keydown event
+      document.addEventListener("keydown", function (event) {
+        console.log(`key pressed: ${event.key}`);
+      });
+
+      //Focus event
+      const inputField = document.createElement("input");
+      inputField.type = "text";
+      inputField.placeholder = "Focuse on me!";
+      document.body.appendChild(inputField);
+      inputField.addEventListener("focus", function () {
+        console.log("Input field is focussed!");
+      });
+
+      //Blur event
+
+      inputField.addEventListener("blur", function () {
+        console.log("Input field lost focus!");
+      });
+      
+
+      //change event
+      const selectElement = document.createElement('select');
+      const option1 = document.createElement('option');
+      option1.value = 'option1';
+      option1.textContent = "Option 1";
+      const option2 = document.createElement("option");
+      option2.value = "option2";
+      option2.textContent = "Option2";
+      selectElement.appendChild(option1);
+      selectElement.appendChild(option2);
+      document.body.appendChild(selectElement);
+      selectElement.addEventListener("change", function () {
+        console.log(`Selected value: ${selectElement.value}`);
+      });
+
+      //Submit event
+      const form = document.createElement('form');
+      const submitButton = document.createElement('button');
+      submitButton.type = 'submit';
+      submitButton.textContent = 'Submit';
+      form.appendChild(inputField.cloneNode(true)); //Clone input field for form
+
+      form.appendChild(submitButton);
+      document.body.appendChild(form);
+      form.addEventListener('submit', function (event) {
+        event.preventDefault(); //Prevent form submission
+        console.log('Form submitted!');
+      });
+
+      //Resize event
+      window.addEventListener('resize', function () {
+        console.log("Window resized!");
+      });
+
+      //Scroll event
+      window.addEventListener("scroll", function () {
+        console.log("Page scrolled!");
+      });
+
+      //Contextmenu event
+    //   document.addEventListener('contextmenu', function (event) {
+    //     event.preventDefault(); //Prevent default context menu
+    //     console.log('Right-click detected!');
+    //   });
+    </script>
+  </body>
+</html>
