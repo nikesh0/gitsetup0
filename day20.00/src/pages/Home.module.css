@@ -1,0 +1,264 @@
+.page {
+  min-height: 100vh;
+  background: #f7f1e8;
+  color: #1c1917;
+}
+
+.hero,
+.menu,
+.story,
+.chefs,
+.contact,
+.footer {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  scroll-margin-top: 88px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 4.5rem 0 5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #c45c26;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.story h2,
+.menu h2,
+.chefs h2,
+.contact h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+}
+
+.lede {
+  max-width: 34rem;
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: #4b4540;
+  margin: 0 0 1.8rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.primary,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.primary {
+  background: #3d5a45;
+  color: #f7f1e8;
+}
+
+.ghost {
+  border: 1px solid rgba(28, 25, 23, 0.18);
+  color: #1c1917;
+}
+
+.heroImageWrap img,
+.story img,
+.card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.heroImageWrap img {
+  height: min(520px, 70vh);
+  border-radius: 28px;
+}
+
+.sectionHead {
+  margin-bottom: 1.8rem;
+}
+
+.menu,
+.chefs {
+  padding: 1rem 0 4.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(28, 25, 23, 0.06);
+}
+
+.card img {
+  height: 210px;
+}
+
+.cardBody {
+  padding: 1.1rem 1.15rem 1.3rem;
+}
+
+.cardTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: baseline;
+}
+
+.card h3,
+.chefCard h3 {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.cardTitle span {
+  color: #c45c26;
+  font-weight: 700;
+}
+
+.card p,
+.story p,
+.contact p,
+.chefCard p {
+  margin: 0.45rem 0 0;
+  color: #5a534d;
+  line-height: 1.6;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 1rem 0 4.5rem;
+}
+
+.story img {
+  height: 380px;
+  border-radius: 24px;
+}
+
+.story h2,
+.menu h2,
+.chefs h2,
+.contact h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.chefRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.chefCard {
+  background: #efe6d8;
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.chefCard span {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: #3d5a45;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 1.5rem 0 4.5rem;
+}
+
+.meta {
+  font-weight: 600;
+  color: #1c1917 !important;
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+  background: #fff;
+  padding: 1.4rem;
+  border-radius: 22px;
+}
+
+.form label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form input,
+.form button {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  padding: 0 0.85rem;
+  font: inherit;
+}
+
+.form button {
+  background: #c45c26;
+  color: #fff8f1;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.footer {
+  padding: 1.5rem 0 2.5rem;
+  color: #6b645e;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 880px) {
+  .hero,
+  .story,
+  .contact,
+  .grid,
+  .chefRow {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .heroImageWrap img,
+  .story img {
+    height: 280px;
+  }
+}

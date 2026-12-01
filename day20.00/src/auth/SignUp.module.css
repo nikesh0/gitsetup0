@@ -1,0 +1,156 @@
+.screen {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #f7f1e8;
+  color: #1c1917;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3.5rem;
+  color: #fff8f1;
+  background:
+    linear-gradient(180deg, rgba(28, 25, 23, 0.12), rgba(28, 25, 23, 0.74)),
+    url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=80')
+      center / cover no-repeat;
+}
+
+.kicker,
+.eyebrow {
+  margin: 0 0 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kicker {
+  color: #f4d3b8;
+}
+
+.brand h1 {
+  margin: 0 0 1rem;
+  max-width: 12ch;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.brand p:last-child {
+  max-width: 28rem;
+  margin: 0;
+  color: rgba(247, 241, 232, 0.86);
+  line-height: 1.7;
+}
+
+.panel {
+  display: grid;
+  align-content: center;
+  padding: 2.5rem 8%;
+}
+
+.back {
+  position: absolute;
+  top: 1.6rem;
+  right: 2rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  color: #1c1917;
+  text-decoration: none;
+}
+
+.card {
+  max-width: 420px;
+}
+
+.eyebrow {
+  color: #c45c26;
+}
+
+.card h2 {
+  margin: 0 0 0.7rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 0 0 1.8rem;
+  color: #5a534d;
+  line-height: 1.6;
+}
+
+.lede a {
+  color: #c45c26;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form input {
+  min-height: 50px;
+  border: 1px solid rgba(28, 25, 23, 0.14);
+  border-radius: 14px;
+  padding: 0 0.95rem;
+  background: #fff;
+  font: inherit;
+}
+
+.form input:focus {
+  outline: 2px solid #3d5a45;
+  outline-offset: 1px;
+}
+
+.submit {
+  min-height: 52px;
+  margin-top: 0.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: #c45c26;
+  color: #fff8f1;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit:hover {
+  background: #a84b1d;
+}
+
+@media (max-width: 880px) {
+  .screen {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    min-height: 260px;
+    padding: 2rem 1.4rem;
+  }
+
+  .back {
+    position: static;
+    display: inline-block;
+    margin-bottom: 1.4rem;
+  }
+
+  .panel {
+    padding: 1.6rem 1.2rem 2.5rem;
+  }
+}

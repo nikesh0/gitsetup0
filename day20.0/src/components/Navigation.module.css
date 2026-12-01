@@ -1,0 +1,192 @@
+.header {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid #eeece4;
+  background: #fbf9f4;
+}
+
+.navigation {
+  display: flex;
+  width: min(1180px, calc(100% - 96px));
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #234433;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+}
+
+.brandMark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50% 50% 50% 8px;
+  background: #e98553;
+  color: #fffefa;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.1em;
+  transform: rotate(-9deg);
+}
+
+.brandPeriod {
+  color: #e98553;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 37px;
+  margin-left: 20px;
+}
+
+.navLinks a {
+  position: relative;
+  padding: 8px 0;
+  color: #7b837b;
+  font-size: 11px;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+
+.navLinks a:hover,
+.navLinks .currentLink {
+  color: #234433;
+}
+
+.navLinks .currentLink::after {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #e98553;
+  content: '';
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.cartButton {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: #234433;
+  transition: background 150ms ease;
+}
+
+.cartButton:hover {
+  background: #f0f1e8;
+}
+
+.cartButton svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.orderButton {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  gap: 15px;
+  padding: 0 15px;
+  border-radius: 6px;
+  background: #234433;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  transition: background 150ms ease;
+}
+
+.orderButton:hover {
+  background: #345a44;
+}
+
+.orderButton span {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .navigation {
+    width: calc(100% - 56px);
+  }
+
+  .navLinks {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navigation {
+    width: calc(100% - 40px);
+    min-height: 68px;
+  }
+
+  .brand {
+    gap: 7px;
+    font-size: 17px;
+  }
+
+  .brandMark {
+    width: 25px;
+    height: 25px;
+    font-size: 17px;
+  }
+
+  .navLinks {
+    position: absolute;
+    top: 68px;
+    right: 0;
+    left: 0;
+    justify-content: center;
+    gap: clamp(20px, 8vw, 38px);
+    margin: 0;
+    padding: 11px 20px;
+    border-bottom: 1px solid #eeece4;
+    background: #fbf9f4;
+  }
+
+  .navLinks a {
+    padding: 5px 0;
+    font-size: 10px;
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .cartButton {
+    width: 30px;
+    height: 30px;
+  }
+
+  .orderButton {
+    min-height: 34px;
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+}
